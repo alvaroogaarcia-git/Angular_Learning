@@ -1,0 +1,25 @@
+# Dependencias (se reinstalan con `npm install`, nunca se suben)
+node_modules/
+
+# Compilaciones y caché de Angular
+dist/
+out-tsc/
+.angular/
+coverage/
+
+# Archivos temporales del script de comprobación de ejercicios
+tsconfig.comprobar.json
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# Variables de entorno (pueden contener secretos)
+.env
+.env.*

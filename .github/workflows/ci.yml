@@ -1,0 +1,24 @@
+# Integración continua (CI): GitHub ejecuta esto en cada push y en cada pull request.
+# Comprueba que los ejemplos y las soluciones de referencia compilan y que sus tests pasan.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  typescript:
+    name: Módulo 00 · TypeScript
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lecciones/00-typescript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: npm install
+      - run: npm run typecheck    # ¿Compila todo sin errores de tipos?
+      - run: npm run soluciones   # ¿Pasan los tests de todas las soluciones?

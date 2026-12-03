@@ -1,0 +1,16 @@
+{
+  "name": "angular-learning-typescript",
+  "private": true,
+  "type": "module",
+  "description": "Módulo 00 del curso Angular Learning: TypeScript desde cero",
+  "scripts": {
+    "ejecutar": "node scripts/comprobar.mjs",
+    "comprobar": "node scripts/comprobar.mjs",
+    "typecheck": "tsc -p tsconfig.ci.json",
+    "soluciones": "node scripts/soluciones.mjs"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^6.0.0"
+  }
+}

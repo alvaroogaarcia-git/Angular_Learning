@@ -1,0 +1,51 @@
+// Configuración del entorno de desarrollo (Dev Container).
+// GitHub Codespaces lee este archivo para crear una máquina idéntica para todo el mundo:
+// mismo sistema, misma versión de Node, mismas herramientas y extensiones.
+{
+  "name": "Angular Learning",
+
+  // Imagen base: Debian con las utilidades típicas de desarrollo (git, curl, zsh...).
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+
+  // "Features": piezas que se instalan encima de la imagen.
+  "features": {
+    // Node.js en su versión LTS (Long Term Support), la recomendada por Angular.
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    },
+    // CLI de GitHub (gh): permite crear PRs, issues, etc. desde la terminal.
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  // Se ejecuta UNA vez, al crear el Codespace:
+  // 1) instala la CLI de Angular de forma global (comando `ng`)
+  // 2) instala las dependencias del módulo de TypeScript
+  "postCreateCommand": "npm install -g @angular/cli@latest && npm install --prefix lecciones/00-typescript",
+
+  // Puertos que Codespaces expone automáticamente.
+  "forwardPorts": [4200],
+  "portsAttributes": {
+    "4200": {
+      "label": "Angular dev server",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "angular.ng-template",        // Angular Language Service: autocompletado y errores en plantillas
+        "esbenp.prettier-vscode",     // Prettier: formateo automático de código
+        "dbaeumer.vscode-eslint",     // ESLint: detecta malas prácticas
+        "editorconfig.editorconfig",  // Respeta las reglas de .editorconfig
+        "eamodio.gitlens",            // Historial de Git dentro del editor
+        "streetsidesoftware.code-spell-checker-spanish" // Corrector ortográfico en español para los README
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "files.eol": "\n"
+      }
+    }
+  }
+}

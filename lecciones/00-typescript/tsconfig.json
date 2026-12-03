@@ -1,0 +1,26 @@
+{
+  // Configuración de TypeScript del módulo.
+  // Usamos las mismas opciones estrictas que trae un proyecto Angular nuevo,
+  // para que te acostumbres desde el principio al nivel de exigencia real.
+  "compilerOptions": {
+    "target": "ES2022",              // Versión de JavaScript que se genera
+    "module": "ESNext",              // Sistema de módulos: import/export estándar
+    "moduleResolution": "Bundler",   // Cómo se resuelven los imports (igual que en Angular)
+    "lib": ["ES2023", "DOM"],        // APIs disponibles: JavaScript moderno + navegador (console, setTimeout...)
+    "types": [],                     // No cargamos tipos de librerías externas automáticamente
+
+    // --- Modo estricto: el corazón de TypeScript ---
+    "strict": true,                            // Activa todas las comprobaciones estrictas
+    "noImplicitReturns": true,                 // Todas las ramas de una función deben devolver algo
+    "noFallthroughCasesInSwitch": true,        // Prohíbe "caer" de un case al siguiente sin break
+    "noImplicitOverride": true,                // Obliga a escribir `override` al sobrescribir métodos
+    "noPropertyAccessFromIndexSignature": true, // Fuerza obj['clave'] para claves dinámicas
+
+    "isolatedModules": true,         // Cada archivo debe poder compilarse por separado
+    "skipLibCheck": true,
+    "noEmit": true                   // Solo comprobamos tipos; tsx se encarga de ejecutar
+  },
+  // Incluye también los ejercicios para que el editor te muestre los errores mientras los resuelves
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules"]
+}

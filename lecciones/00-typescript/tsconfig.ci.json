@@ -1,0 +1,7 @@
+{
+  // Configuración para la integración continua (npm run typecheck).
+  // Igual que tsconfig.json, pero SIN los ejercicios: sus enunciados contienen
+  // errores a propósito (¡tu trabajo es arreglarlos!).
+  "extends": "./tsconfig.json",
+  "exclude": ["node_modules", "**/ejercicios/**"]
+}
