@@ -15,7 +15,7 @@
 import { expect, test } from '../../utils/test';
 
 // 1. El nombre de la app es un texto. Corrige la anotación de tipo.
-const appName: String = 'FinTrack';
+const appName: string = 'FinTrack';
 
 // 2. El saldo es un número y debe acabar valiendo 1500.
 //    Corrige la asignación, NO el tipo.
@@ -31,7 +31,7 @@ const monthlyBudgets: number[] = [300, 150, 80];
 
 // 5. En modo estricto, los parámetros sin tipo dan error ("implicitly has an 'any' type").
 //    Añade los tipos a los parámetros y el tipo de retorno.
-function applyDiscount(price: number, percentage: number) {
+function applyDiscount(price: number, percentage: number): number {
   return price - (price * percentage) / 100;
 }
 
