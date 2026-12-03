@@ -8,15 +8,14 @@
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
 
   // "Features": piezas que se instalan encima de la imagen.
-  "features": {
-    // Node.js en su versión LTS (Long Term Support), la recomendada por Angular.
-    "ghcr.io/devcontainers/features/node:1": {
-      "version": "lts"
-    },
-    // CLI de GitHub (gh): permite crear PRs, issues, etc. desde la terminal.
-    "ghcr.io/devcontainers/features/github-cli:1": {}
+"features": {
+  "ghcr.io/devcontainers/features/node:1": {
+    "version": "lts"
   },
-
+  "ghcr.io/devcontainers/features/github-cli:1": {},
+  // Git LFS: Codespaces lo activa al clonar el repo; sin él, los hooks de git fallan
+  "ghcr.io/devcontainers/features/git-lfs:1": {}
+},
   // Se ejecuta UNA vez, al crear el Codespace:
   // 1) instala la CLI de Angular de forma global (comando `ng`)
   // 2) instala las dependencias del módulo de TypeScript
