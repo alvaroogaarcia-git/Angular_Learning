@@ -15,29 +15,29 @@
 import { expect, test } from '../../utils/test';
 
 // 1. El nombre de la app es un texto. Corrige la anotación de tipo.
-const appName: number = 'FinTrack';
+const appName: String = 'FinTrack';
 
 // 2. El saldo es un número y debe acabar valiendo 1500.
 //    Corrige la asignación, NO el tipo.
 let balance = 1000;
-balance = '1500';
+balance = 1500;
 
 // 3. El usuario aún no ha iniciado sesión nunca, así que lastLogin empieza en null.
 //    Más adelante guardará una fecha en texto. Corrige el TIPO para que admita ambas cosas.
-let lastLogin: string = null;
+let lastLogin: string | null = null;
 
 // 4. Los presupuestos mensuales son cantidades numéricas. Corrige la anotación.
-const monthlyBudgets: string[] = [300, 150, 80];
+const monthlyBudgets: number[] = [300, 150, 80];
 
 // 5. En modo estricto, los parámetros sin tipo dan error ("implicitly has an 'any' type").
 //    Añade los tipos a los parámetros y el tipo de retorno.
-function applyDiscount(price, percentage) {
+function applyDiscount(price: number, percentage: number) {
   return price - (price * percentage) / 100;
 }
 
 // 6. Esta función debe indicar SI se ha superado el presupuesto (sí o no).
 //    El tipo de retorno es incorrecto: corrígelo.
-function isOverBudget(spent: number, budget: number): string {
+function isOverBudget(spent: number, budget: number): boolean {
   return spent > budget;
 }
 
