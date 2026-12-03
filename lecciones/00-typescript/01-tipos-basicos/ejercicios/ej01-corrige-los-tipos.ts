@@ -45,8 +45,8 @@ function isOverBudget(spent: number, budget: number): boolean {
 //    porque los strings no tienen el método toFixed().
 //    a) Cambia `any` por el tipo real del valor y observa cómo TypeScript ahora SÍ detecta el error.
 //    b) Arréglalo: convierte el texto a número antes de llamar a toFixed(2). Pista: Number(...)
-const rawAmount: any = '49.99';
-const formattedAmount = rawAmount.toFixed(2);
+const rawAmount: string = '49.99';
+const formattedAmount = Number(rawAmount).toFixed(2);
 
 // ---------------------------------------------------------------------------
 // 🧪 Tests: no los modifiques
