@@ -23,8 +23,13 @@ import { expect, test } from '../../utils/test';
  * Recibe: un array de números · Devuelve: un número
  * Una lista vacía suma 0.
  */
-function getTotal(amounts) {
-  throw new Error('TODO');
+function getTotal(amounts: number[]): number {
+  let total : number = 0; // Acumulador
+  for (const n of amounts){
+    total = total + n;
+  }
+  return total;
+  // throw new Error('TODO');
 }
 
 /**
@@ -33,8 +38,11 @@ function getTotal(amounts) {
  * Para una lista vacía devuelve 0 (¡no dividas entre cero!).
  * 💡 Reutiliza getTotal().
  */
-function getAverage(amounts) {
-  throw new Error('TODO');
+function getAverage(amounts: number[]): number {
+  if (amounts.length === 0){
+    return 0;
+  }
+  return getTotal(amounts) / amounts.length;
 }
 
 /**
@@ -42,16 +50,19 @@ function getAverage(amounts) {
  * Recibe: un array de números · Devuelve: un número, o null si la lista está vacía
  * 💡 El tipo de retorno debe reflejar que puede devolver null.
  */
-function getMax(amounts) {
-  throw new Error('TODO');
+function getMax(amounts: number[]) : number | null {
+  if(amounts.length === 0){
+    return null;
+  }
+  return Math.max(...amounts);
 }
 
 /**
  * Cuenta cuántos gastos superan (estrictamente) un umbral.
  * Recibe: un array de números y el umbral (número) · Devuelve: un número
  */
-function countAbove(amounts, threshold) {
-  throw new Error('TODO');
+function countAbove(amounts: number[], threshold: number):number {
+  return amounts.filter((amount) => amount > threshold).length;
 }
 
 /**
@@ -59,8 +70,8 @@ function countAbove(amounts, threshold) {
  * Recibe: un número · Devuelve: un texto
  * Ejemplo: 12.5 → "12.50 €"
  */
-function formatEuros(amount) {
-  throw new Error('TODO');
+function formatEuros(amount: number): string {
+  return `${amount.toFixed(2)} €`;
 }
 
 /**
@@ -68,8 +79,10 @@ function formatEuros(amount) {
  * Recibe: un array de números · Devuelve: un texto
  * Ejemplo: [12.5, 40, 7.25] → "3 gastos · total 59.75 € · media 19.92 €"
  */
-function summarize(amounts) {
-  throw new Error('TODO');
+function summarize(amounts: number[]): string {
+  const total = formatEuros(getTotal(amounts));
+  const average = formatEuros(getAverage(amounts));
+  return `${amounts.length} gastos · total ${total} · media ${average}`;
 }
 
 // ---------------------------------------------------------------------------
